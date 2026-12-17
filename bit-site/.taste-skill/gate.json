@@ -1,0 +1,59 @@
+{
+ "start": "2026-12-17T11:10:46.504Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 2,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-12-17T11:16:45.654Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T11:20:20.829Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "autonomous AI software engineering assistant",
+  "primary": "See what BIT can do",
+  "rounds": 3,
+  "start": "2026-12-17T11:10:46.504Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "3a2c0c1366370636",
+ "page": "index.html",
+ "found": {
+  "fails": [],
+  "warns": [],
+  "crashed": [
+   "consistency.mjs gave no report (exit 1: Error: Chrome exited early (1))",
+   "check.mjs could not run (exit 2: check: Chrome did not start)"
+  ],
+  "seconds": {
+   "consistency": 2,
+   "layout": 17
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 0,
+ "note": "consistency.mjs gave no report (exit 1: Error: Chrome exited early (1)); check.mjs could not run (exit 2: check: Chrome did not start)",
+ "at": "2026-12-17T11:20:20.845Z"
+}

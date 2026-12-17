@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quordle — Solve Four Words at Once</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #121213;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 12px 8px;
+  }
+  .light-mode { background: #f8f8f2; color: #111111; }
+  .light-mode h1 { color: #111111; }
+  .light-mode .subtitle { color: #666666; }
+  .light-mode .cell { background: #fff; color: #111111; border-color: #e0e0e0; }
+  .light-mode .cell.empty { border-color: #e0e0e0; }
+  .light-mode .cell.wrong { background: #e0e0e0; border-color: #e0e0e0; }
+  .light-mode .cell.wrong-place { background: #ffd8a9; border-color: #ffd8a9; color: #000; }
+  .light-mode .cell.correct { background: #c6e2b5; border-color: #c6e2b5; color: #111111; }
+  .light-mode .key { background: #e0e0e0; color: #111111; }
+  .light-mode .key:hover { opacity: 0.9; }
+  .light-mode .key.correct { background: #c6e2b5; }
+  .light-mode .key.wrong-place { background: #ffd8a9; }
+  .light-mode .key.wrong { background: #a8a8a8; }
+  .light-mode .status { color: #666666; }
+  .light-mode .answer-list { color: #666666; }
+  .light-mode .answer-list b { color: #111111; }
+  header {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+  h1 { font-size: 1.5rem; letter-spacing: 0.5px; font-weight: 700; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .stats { display: flex; gap: 16px; font-size: 0.85rem; color: #878a8c; }
+  .stats div { display: flex; flex-direction: column; }
+  .stats span { font-size: 1.2rem; font-weight: 700; color: #fff; }
+  .mode-toggle { background: none; border: none; color: #878a8c; font-size: 0.85rem; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
+  .mode-toggle:hover { background: #3a3a3c; }
+  .subtitle { font-size: 0.85rem; color: #878a8c; margin-top: 4px; }
+  .game-wrap { max-width: 640px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .boards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+  .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
+  .cell {
+    width: 52px; height: 52px; border: 2px solid #3a3a3c; border-radius: 4px;
+    font-size: 1.75rem; font-weight: 700; text-transform: uppercase;
+    text-align: center; line-height: 48px; background: #121213; color: #fff; user-select: none;
+  }
+  .cell.empty { border-color: #3a3a3c; }
+  .cell.wrong { background: #3a3a3c; border-color: #3a3a3c; }
+  .cell.wrong-place { background: #b59f3b; border-color: #b59f3b; color: #000; }
+  .cell.correct { background: #538d4e; border-color: #538d4e; color: #fff; }
+  .cell.animating { animation: flip 0.5s ease-in-out; }
+  @keyframes flip {
+    0% { transform: rotateY(0); } 45% { transform: rotateY(90deg); } 100% { transform: rotateY(0); }
+  }
+  .keyboard { margin-top: 8px; width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 5px; }
+  .keyboard-row { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+  .key {
+    width: 44px; height: 52px; border-radius: 4px; border: none; background: #818384;
+    color: #fff; font-size: 1rem; font-weight: 600; text-transform: uppercase;
+    cursor: pointer; user-select: none; touch-action: manipulation;
+  }
+  .key.wide { width: 72px; } .key.wider { width: 92px; }
+  .key:hover { opacity: 0.9; } .key:active { transform: scale(0.96); }
+  .key.correct { background: #538d4e; } .key.wrong-place { background: #b59f3b; } .key.wrong { background: #3a3a3c; }
+  .status { margin-top: 8px; font-size: 0.95rem; color: #d7d8d9; min-height: 1.2em; text-align: center; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 50; padding: 20px; }
+  .modal.open { display: flex; }
+  .card { background: #121213; border-radius: 8px; padding: 24px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  .card h2 { margin-bottom: 12px; font-size: 1.5rem; }
+  .card p { color: #d7d8d9; margin-bottom: 18px; font-size: 1rem; line-height: 1.4; }
+  .card button { background: #538d4e; border: none; border-radius: 4px; color: #fff; font-size: 1rem; font-weight: 600; padding: 10px 20px; cursor: pointer; width: 100%; }
+  .card button:hover { opacity: 0.9; }
+  .hidden { display: none !important; }
+  .share-row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+  .share-btn { background: #818384; border: none; border-radius: 4px; color: #fff; font-size: 0.85rem; padding: 8px 14px; cursor: pointer; }
+  .share-btn:hover { opacity: 0.9; }
+  .answer-list { margin-top: 10px; font-size: 0.85rem; color: #878a8c; text-align: center; line-height: 1.5; }
+  .answer-list b { color: #ffffff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Quordle</h1>
+    <div class="subtitle">Solve four words at once · 9 guesses</div>
+  </div>
+  <div class="header-right">
+    <div class="stats">
+      <div><span id="gamesPlayed">0</span> games played</div>
+      <div><span id="gamesWon">0</span> games won</div>
+      <div><span id="currentStreak">0</span> streak</div>
+      <div><span id="maxStreak">0</span> max streak</div>
+    </div>
+    <button class="mode-toggle" id="modeToggle">🌙</button>
+    <div id="timer">00:00</div>
+  </div>
+  <button class="key wider" id="helpBtn" style="background:#3a3a3c">How to play</button>
+</header>
+
+<div class="game-wrap">
+  <div class="boards" id="boards"></div>
+  <div class="status" id="status">Type a 5-letter word and press Enter</div>
+  <div class="keyboard" id="keyboard"></div>
+  <div class="share-row" id="shareRow" class="hidden">
+    <button class="share-btn" id="shareBtn">Share results</button>
+    <button class="share-btn" id="newGameBtn">New game</button>
+  </div>
+  <div class="answer-list" id="answerList"></div>
+</div>
+
+<div class="modal" id="helpModal">
+  <div class="card">
+    <h2>How to play</h2>
+    <p>Guess four 5-letter words at the same time. Each guess applies to all four puzzles.</p>
+    <p><strong>🟩 Green</strong> — correct letter, correct spot
+<strong>🟨 Yellow</strong> — correct letter, wrong spot
+<strong>⬜ Gray</strong> — not in the word</p>
+    <p>You have 9 guesses to solve all four words.</p>
+    <button id="closeHelp">Got it</button>
+  </div>
+</div>
+
+<div class="modal" id="resultModal">
+  <div class="card">
+    <h2 id="resultTitle">Game over</h2>
+    <p id="resultText"></p>
+    <button id="closeResult">Play again</button>
+  </div>
+</div>
+
+<script>
+const WORDS = [
+  "ABOUT","ABOVE","ABUSE","ACTOR","ACUTE","ADMIT","ADOBE","ADOPT","ADORE","ADULT",
+  "AFTER","AGAIN","AGENT","AGREE","AHEAD","ALARM","ALBUM","ALERT","ALIEN","ALIGN",
+  "ALIKE","ALIVE","ALLOW","ALONE","ALONG","ALOOF","AUDIO","AUDIT","AVOID","AWAKE",
+  "AWARD","AWARE","BADLY","BASIC","BASIN","BATCH","BEACH","BEGIN","BEING","BELOW",
+  "BENCH","BIRTH","BLACK","BLAME","BLANK","BLAST","BLIND","BLOCK","BLOOD","BOARD",
+  "BOOST","BOOTH","BOUND","BRAIN","BRAKE","BRAND","BRASS","BRAVE","BREAD","BREAK",
+  "BRICK","BRIGHT","BRING","BRUSH","BUILD","BUILT","BUYER","CABLE","CAUSE","CHAIN",
+  "CHAIR","CHAOS","CHARM","CHART","CHASE","CHEAP","CHECK","CHEST","CHIEF","CHILD",
+  "CHINA","CHOICE","CHOSE","CIVIL","CLAIM","CLASS","CLEAN","CLEAR","CLICK","CLIMB",
+  "CLOCK","CLOSE","CLOUD","COACH","COAST","COLOR","COMEDY","COURT","COVER","CRACK",
+  "CRAFT","CRANE","CRASH","CRAZY","CREAM","CRIME","CROSS","CROWD","CROWN","CRUDE",
+  "CRUSH","CURVE","CYCLE","DAILY","DAIRY","DAISY","DANCE","DATED","DEALT","DEATH",
+  "DEPTH","DIARY","DIRTY","DISCO","DIVIDE","DODGE","DOUBT","DOZEN","DRAFT","DRAIN",
+  "DRAMA","DRAWN","DREAM","DRESS","DRIED","DRINK","DRIVE","DWELL","DYING","EAGER",
+  "EARLY","EARTH","EIGHT","ELITE","EMPTY","ENEMY","ENJOY","ENTER","ENTRY","EQUAL",
+  "ERROR","ESCAPE","ESTATE","EVERY","EXACT","EXIST","EXTRA","FAITH","FALSE","FAULT",
+  "FAVOR","FEAR","FENCE","FEWER","FIELD","FIERY","FIFTY","FIGHT","FINAL","FIRST",
+  "FIXED","FLASH","FLEET","FLESH","FLICK","FLOAT","FLOOD","FLOOR","FLUID","FLYER",
+  "FOCUS","FORCE","FORGE","FORUM","FOUND","FRAME","FRAUD","FRESH","FRONT","FROST",
+  "FRUIT","FULLY","FUNNY","GIANT","GIVEN","GLASS","GLOBE","GLORY","GOING","GRACE",
+  "GRADE","GRAIN","GRAND","GRANT","GRAPE","GRASS","GRAVE","GREAT","GREEN","GROSS",
+  "GROUP","GRUEL","GUARD","GUESS","GUEST","GUIDE","HAPPY","HARSH","HAUNT","HEADY",
+  "HEART","HEAVY","HORSE","HOTEL","HOUSE","HUMOR","HUNGRY","HURRY","ICING","IDEAL",
+  "IMAGE","IMBUE","IMPEL","INDEX","INNER","INPUT","IRONY","JUICY","JOINT","JOYST",
+  "JUDGE","KNOWN","LABEL","LARGE","LASER","LATER","LAUGH","LAYER","LEARN","LEASE",
+  "LEAST","LEAVE","LEMON","LEVEL","LEWIS","LIGHT","LIMIT","LINEN","LIVER","LOCAL",
+  "LOGIC","LOOKS","LOOSE","LOVER","LOWER","LOYAL","LUCKY","LUNCH","LYING","MAGIC",
+  "MAJOR","MAKER","MARCH","MARRY","MATCH","MAYBE","MAYOR","MEANT","MEDIA","MEDAL",
+  "MEETS","MEMORY","MERCY","MERIT","MERRY","METAL","METER","MIDST","MIGHT","MINOR",
+  "MINUS","MIXED","MODEL","MONEY","MONTH","MORAL","MOTOR","MOUNT","MOUSE","MOUTH",
+  "MOVIE","MUSIC","NASTY","NAVY","NEARLY","NEVER","NIGHT","NOISE","NORTH","NOTCH",
+  "NOVEL","NURSE","OCCUR","OCEAN","OFFER","OFTEN","OLIVE","ONSET","OPERA","OPINION",
+  "OPTION","ORANGE","ORDER","OTHER","OUGHT","OUNCE","OUTER","OWNER","PANIC","PAPER",
+  "PARTY","PASTA","PASTE","PATCH","PAUSE","PEACE","PENNY","PHASE","PHONE","PHOTO",
+  "PIANO","PIECE","PILOT","PITCH","PLACE","PLAIN","PLANE","PLANT","PLATE","PLAYS",
+  "PLEAD","PLENTY","PLOT","PLUME","POINT","POLAR","POLICY","POLISH","POUND","POWER",
+  "PRESS","PRICE","PRIDE","PRIME","PRIOR","PRIZE","PROBE","PROMO","PROOF","PROSE",
+  "PROUD","PROVE","PULLS","PULSE","PUNCH","PUPPIES","PUPIL","QUEUE","QUICK","QUIET",
+  "QUITE","QUOTA","QUOTE","RADIO","RAISE","RANGE","RAPID","RATIO","REACH","READY",
+  "REALM","REBEL","REFER","RELAX","REPAY","REPLY","RIDGE","RIGHT","RIGID","RISKY",
+  "RIVAL","RIVER","ROBIN","ROBOT","ROCKY","ROGER","ROUND","ROUTE","ROWED","ROYAL",
+  "RURAL","SADLY","SAFER","SALAD","SALON","SALTY","SANDY","SAUCE","SAVOR","SCALE",
+  "SCALP","SCARE","SCENE","SCOPE","SCORE","SENSE","SERVE","SETUP","SEVEN","SHACK",
+  "SHADE","SHADY","SHAFT","SHAKY","SHAME","SHAPE","SHARE","SHARK","SHARP","SHEEP",
+  "SHEET","SHELF","SHELL","SHIFT","SHINE","SHIRT","SHOCK","SHOOT","SHORE","SHORT",
+  "SHOUT","SHOWN","SHOWS","SIDES","SIGHT","SILLY","SINCE","SIXTH","SIXTY","SIZED",
+  "SKILL","SKINNY","SKIRT","SKULL","SLACK","SLAIN","SLANG","SLANT","SLASH","SLATE",
+  "SLEEP","SLICE","SLIDE","SLIME","SLING","SLIPP","SLOPE","SLOSH","SLUMP","SMALL",
+  "SMART","SMELL","SMILE","SMOKE","SMOOTH","SNACK","SNAIL","SNAKE","SNEAK",
+  "SNOWY","SOAPY","SOCIAL","SOFTLY","SOILY","SOLAR","SOLID","SOLVE","SONG","SORRY",
+  "SORTY","SOUND","SOUTH","SPACE","SPADE","SPARE","SPARK","SPEAK","SPEED","SPELL",
+  "SPEND","SPENT","SPLIT","SPOKE","SPORT","SPRAY","SQUAD","STAFF","STAGE","STAID",
+  "STAIN","STAIR","STAKE","STALE","STALK","STAMP","STAND","STARE","STARK","START",
+  "STATE","STAVE","STEAD","STEAK","STEAL","STEAM","STEEL","STEEP","STEER","STEIN",
+  "STICK","STIFF","STILL","STOCK","STOLE","STOMACH","STONE","STOOD","STOOL","STOOP",
+  "STORE","STORK","STORM","STORY","STRIP","STUCK","STUDY","STUFF","STUMP","STUNG",
+  "STYLE","SUAVE","SUGAR","SUPER","SURGE","SUSHI","SWAMP","SWARM","SWEAR","SWEAT",
+  "SWEET","SWELL","SWEPT","SWIFT","SWING","SWISS","SWORD","SYRUP","TABLE","TASTE",
+  "TAXES","TEACH","TEETH","TEMPO","TENTH","THEIR","THEME","THERE","THESE",
+  "THICK","THING","THINK","THIRD","THOSE","THREE","THREW","THROW","THUMB","TIGER",
+  "TIGHT","TIMER","TIRED","TITLE","TODAY","TOKEN","TOOLS","TOPIC","TORCH","TOTAL",
+  "TOUCH","TOUGH","TOWER","TOXIC","TRACE","TRACK","TRADE","TRAIL","TRAIN","TRAIT",
+  "TRASH","TREAT","TREND","TRIAL","TRIBE","TRICK","TRIED","TRIES","TRUCK","TRULY",
+  "TRUNK","TRUST","TRUTH","TUBE","TUNIC","TURBO","TWICE","TWIST","TYPED","ULTRA",
+  "UNCLE","UNDER","UNDUE","UNFIT","UNION","UNITE","UNITY","UNTIL","UPPER","UPSET",
+  "URBAN","USAGE","USUAL","VALID","VALUE","VALVE","VAPOR","VERSE","VIDEO","VIEWS",
+  "VIGOR","VIRUS","VISIT","VITAL","VIVID","VOCAL","VOICE","VOTER","WAIST","WASTE",
+  "WATCH","WATER","WEARY","WEIGH","WEIRD","WELSH","WHEAT","WHEEL","WHERE","WHICH",
+  "WHILE","WHITE","WHOLE","WHOSE","WOMAN","WOMEN","WORLD","WORRY","WORSE","WORST",
+  "WORTH","WOULD","WOUND","WRAPS","WRITE","WRONG","WROTE","YIELD","YOUNG","YOURS",
+  "YOUTH","ZEBRA","ZERO","ZONAL"
+].filter((word, idx, self) => word.length === 5 && self.indexOf(word) === idx);
+
+const GUESS_COUNT = 9;
+const WORD_LEN = 5;
+const NUM_BOARDS = 4;
+
+let gamesPlayed = 0;
+let gamesWon = 0;
+let currentStreak = 0;
+let maxStreak = 0;
+let timerInterval = null;
+let secondsElapsed = 0;
+
+let answers = [], currentGuess = "", currentRow = 0, gameOver = false;
+let solvedBoards = new Set(), guessHistory = [], keyStates = {};
+
+function init() {
+  gamesPlayed++; document.getElementById('gamesPlayed').textContent = gamesPlayed;
+  if (gamesWon > 0) {
+    currentStreak++;
+    if (currentStreak > maxStreak) maxStreak = currentStreak;
+  } else currentStreak = 0;
+  document.getElementById('gamesWon').textContent = gamesWon;
+  document.getElementById('currentStreak').textContent = currentStreak;
+  document.getElementById('maxStreak').textContent = maxStreak;
+  
+  secondsElapsed = 0;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    secondsElapsed++;
+    const m = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+    const s = String(secondsElapsed % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = `${m}:${s}`;
+  }, 1000);
+  
+  const shuffled = [...WORDS].sort(() => 0.5 - Math.random());
+  answers = shuffled.slice(0, NUM_BOARDS);
+  currentGuess = ""; currentRow = 0; gameOver = false;
+  solvedBoards = new Set(); guessHistory = []; keyStates = {};
+
+  const boardsEl = document.getElementById('boards');
+  boardsEl.innerHTML = '';
+  for (let b = 0; b < NUM_BOARDS; b++) {
+    const board = document.createElement('div');
+    board.className = 'board'; board.dataset.board = b;
+    for (let r = 0; r < GUESS_COUNT; r++)
+      for (let c = 0; c < WORD_LEN; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell empty';
+        cell.dataset.board = b; cell.dataset.row = r; cell.dataset.col = c;
+        board.appendChild(cell);
+      }
+    boardsEl.appendChild(board);
+  }
+  buildKeyboard(); updateStatus();
+  document.getElementById('shareRow').classList.add('hidden');
+  document.getElementById('answerList').textContent = '';
+  document.getElementById('resultModal').classList.remove('open');
+  document.getElementById('helpModal').classList.remove('open');
+}
+
+function buildKeyboard() {
+  const kb = document.getElementById('keyboard'); kb.innerHTML = '';
+  const rows = [['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['Z','X','C','V','B','N','M']];
+  rows.forEach((letters, i) => {
+    const rowEl = document.createElement('div'); rowEl.className = 'keyboard-row';
+    letters.forEach(letter => {
+      const key = document.createElement('button');
+      key.className = 'key'; key.textContent = letter; key.dataset.key = letter;
+      if (i === 1) key.classList.add('wide'); if (i === 2) key.classList.add('wider');
+      rowEl.appendChild(key);
+    });
+    kb.appendChild(rowEl);
+  });
+  const bottom = document.createElement('div'); bottom.className = 'keyboard-row';
+  const enter = document.createElement('button'); enter.className = 'key wider'; enter.textContent = 'ENTER'; enter.dataset.key = 'ENTER';
+  const back = document.createElement('button'); back.className = 'key wider'; back.textContent = '⌫'; back.dataset.key = 'BACK';
+  bottom.appendChild(enter); bottom.appendChild(back); kb.appendChild(bottom);
+
+  kb.addEventListener('click', (e) => {
+    const key = e.target.dataset.key; if (!key) return;
+    if (key === 'ENTER') handleEnter(); else if (key === 'BACK') handleBackspace(); else if (key.length === 1) handleKey(key);
+  });
+}
+
+function updateStatus() {
+  const status = document.getElementById('status'); if (gameOver) return;
+  status.textContent = `Guess ${currentRow + 1} of ${GUESS_COUNT} — ${GUESS_COUNT - currentRow} left`;
+}
+
+function handleKey(letter) {
+  if (gameOver || currentGuess.length >= WORD_LEN) return;
+  currentGuess += letter.toUpperCase(); renderCurrentRow();
+}
+function handleBackspace() {
+  if (gameOver) return;
+  currentGuess = currentGuess.slice(0, -1); renderCurrentRow();
+}
+function renderCurrentRow() {
+  for (let b = 0; b < NUM_BOARDS; b++)
+    for (let c = 0; c < WORD_LEN; c++) {
+      const cell = document.querySelector(`.cell[data-board='${b}'][data-row='${currentRow}'][data-col='${c}']`);
+      cell.className = 'cell empty'; cell.textContent = currentGuess[c] || '';
+    }
+}
+
+function getCellColor(guessLetter, answerWord, guessIdx) {
+  const answerLetters = answerWord.split(''), guessLetters = guess.split('');
+  const result = new Array(WORD_LEN).fill('wrong');
+  for (let i = 0; i < WORD_LEN; i++)
+    if (guessLetters[i] === answerLetters[i]) { result[i] = 'correct'; answerLetters[i] = null; }
+  for (let i = 0; i < WORD_LEN; i++) {
+    if (result[i] === 'correct') continue;
+    const idx = answerLetters.indexOf(guessLetters[i]);
+    if (idx !== -1) { result[i] = 'wrong-place'; answerLetters[idx] = null; }
+  }
+  return result[guessIdx];
+}
+
+function updateKeyStates(guess) {
+  for (let i = 0; i < guess.length; i++) {
+    const letter = guess[i]; let best = keyStates[letter] || 'wrong';
+    for (let b = 0; b < NUM_BOARDS; b++) {
+      if (solvedBoards.has(b)) continue;
+      const colors = []; for (let c = 0; c < WORD_LEN; c++) colors.push(getCellColor(guess[c], answers[b], c));
+      const cellState = colors[i]; const rank = { correct: 3, 'wrong-place': 2, wrong: 1 };
+      if (rank[cellState] > rank[best]) best = cellState;
+    }
+    keyStates[letter] = best;
+  }
+  renderKeyboard();
+}
+function renderKeyboard() {
+  document.querySelectorAll('.key').forEach(key => {
+    const letter = key.dataset.key; if (letter === 'ENTER' || letter === 'BACK') return;
+    const state = keyStates[letter]; key.className = 'key';
+    if (state === 'correct') key.classList.add('correct');
+    else if (state === 'wrong-place') key.classList.add('wrong-place');
+    else if (state === 'wrong') key.classList.add('wrong');
+  });
+}
+
+function handleEnter() {
+  if (gameOver) return;
+  if (currentGuess.length !== WORD_LEN) { document.getElementById('status').textContent = 'Not enough letters'; setTimeout(updateStatus, 800); return; }
+  const guess = currentGuess.toUpperCase();
+  if (!WORDS.includes(guess)) { document.getElementById('status').textContent = 'Not in word list'; setTimeout(updateStatus, 800); return; }
+
+  let delay = 0;
+  for (let b = 0; b < NUM_BOARDS; b++) { if (solvedBoards.has(b)) continue; revealBoard(b, guess, delay); delay += 300; }
+
+  setTimeout(() => {
+    updateKeyStates(guess); guessHistory.push(guess); currentRow++;
+    for (let b = 0; b < NUM_BOARDS; b++) if (!solvedBoards.has(b) && guess === answers[b]) solvedBoards.add(b);
+    const allSolved = solvedBoards.size === NUM_BOARDS; const outOfGuesses = currentRow >= GUESS_COUNT;
+    if (allSolved) { gameOver = true; setTimeout(() => showResult(true, currentRow), 600); }
+    else if (outOfGuesses) { gameOver = true; setTimeout(() => showResult(false), 600); }
+    else { currentGuess = ""; renderCurrentRow(); updateStatus(); }
+  }, delay + 400);
+}
+
+function revealBoard(boardIdx, guess, delay) {
+  setTimeout(() => {
+    for (let c = 0; c < WORD_LEN; c++) {
+      const cell = document.querySelector(`.cell[data-board='${boardIdx}'][data-row='${currentRow}'][data-col='${c}']`);
+      const color = getCellColor(guess[c], answers[boardIdx], c);
+      cell.classList.add('animating');
+      setTimeout(() => { cell.classList.remove('animating'); cell.classList.add(color); cell.classList.remove('empty'); if (color !== 'wrong') cell.classList.add('filled'); }, 250);
+    }
+  }, delay);
+}
+
+function showResult(won, guessNum) {
+  if (won) { gamesWon++; document.getElementById('gamesWon').textContent = gamesWon; }
+  clearInterval(timerInterval);
+  const title = document.getElementById('resultTitle'), text = document.getElementById('resultText'), list = document.getElementById('answerList');
+  if (won) { title.textContent = `Solved in ${guessNum}/9`; text.textContent = "You got all four words!"; }
+  else { title.textContent = "Game over"; text.textContent = "Better luck next time."; }
+  list.innerHTML = answers.map((w, i) => `Word ${i + 1}: <b>${w}</b>`).join('<br>');
+  document.getElementById('shareRow').classList.remove('hidden');
+  document.getElementById('resultModal').classList.add('open');
+}
+
+function shareResults() {
+  const emojiMap = { correct: '🟩', 'wrong-place': '🟨', wrong: '⬜' };
+  let lines = ['Quordle', '', ''];
+  for (let r = 0; r < GUESS_COUNT; r++) {
+    let rowLine = '';
+    for (let b = 0; b < NUM_BOARDS; b++) {
+      if (solvedBoards.has(b) && r >= guessHistory.length) continue;
+      if (r >= guessHistory.length) rowLine += '     ';
+      else { const guess = guessHistory[r]; for (let c = 0; c < WORD_LEN; c++) rowLine += emojiMap[getCellColor(guess[c], answers[b], c)]; }
+      rowLine += '   ';
+    }
+    if (rowLine.trim()) lines.push(rowLine.trimEnd());
+  }
+  lines.push('', 'Answers: ' + answers.join(', '));
+  const text = lines.join('\n');
+  if (navigator.share) navigator.share({ title: 'Quordle', text });
+  else navigator.clipboard.writeText(text).then(() => {
+    document.getElementById('shareBtn').textContent = 'Copied!';
+    setTimeout(() => document.getElementById('shareBtn').textContent = 'Share results', 1200);
+  });
+}
+
+document.getElementById('helpBtn').onclick = () => document.getElementById('helpModal').classList.add('open');
+document.getElementById('closeHelp').onclick = () => document.getElementById('helpModal').classList.remove('open');
+document.getElementById('modeToggle').onclick = () => document.body.classList.toggle('light-mode');
+document.getElementById('closeResult').onclick = () => { document.getElementById('resultModal').classList.remove('open'); init(); };
+document.getElementById('newGameBtn').onclick = () => { document.getElementById('shareRow').classList.add('hidden'); init(); };
+document.getElementById('shareBtn').onclick = shareResults;
+
+window.addEventListener('keydown', (e) => {
+  if (document.getElementById('resultModal').classList.contains('open') || document.getElementById('helpModal').classList.contains('open')) return;
+  const key = e.key; if (/^[a-zA-Z]$/.test(key)) handleKey(key); else if (key === 'Enter') handleEnter(); else if (key === 'Backspace') handleBackspace();
+});
+document.querySelectorAll('.modal').forEach(modal => { modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); }); });
+
+init();
+</script>
+
+</body>
+</html>

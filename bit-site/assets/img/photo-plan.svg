@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="100%" height="100%" fill="#0f1115"/>
+  <rect x="0" y="0" width="100%" height="32" fill="#1c1f26"/>
+  <circle cx="14" cy="16" r="6" fill="#ff5f56"/><circle cx="30" cy="16" r="6" fill="#ffbd2e"/><circle cx="46" cy="16" r="6" fill="#27c93f"/>
+  <rect x="40" y="70" width="820" height="500" rx="12" fill="#18191b"/>
+  <text x="72" y="110" fill="#eff0f1" font-family="sans-serif" font-size="18" font-weight="600">Todo: Build an auction room</text>
+  <text x="72" y="140" fill="#9c9ea3" font-family="sans-serif" font-size="13">1. Scaffold React app · 2. Add socket server · 3. Write AuctionRoom · 4. Test · 5. Preview</text>
+  <rect x="72" y="170" width="260" height="120" rx="8" fill="#222427"/>
+  <text x="100" y="200" fill="#ff4a1f" font-family="monospace" font-size="13">src/App.jsx</text>
+  <text x="100" y="224" fill="#d4d4d4" font-family="monospace" font-size="12">create root</text>
+  <text x="100" y="248" fill="#d4d4d4" font-family="monospace" font-size="12">render AuctionRoom</text>
+  <rect x="352" y="170" width="260" height="120" rx="8" fill="#222427"/>
+  <text x="380" y="200" fill="#ff4a1f" font-family="monospace" font-size="13">server/index.js</text>
+  <text x="380" y="224" fill="#d4d4d4" font-family="monospace" font-size="12">io.on('connection')</text>
+  <text x="380" y="248" fill="#d4d4d4" font-family="monospace" font-size="12">broadcast bid</text>
+  <rect x="632" y="170" width="196" height="120" rx="8" fill="#222427"/>
+  <text x="660" y="200" fill="#ff4a1f" font-family="monospace" font-size="13">shared/data.js</text>
+  <text x="660" y="224" fill="#d4d4d4" font-family="monospace" font-size="12">items array</text>
+  <text x="660" y="248" fill="#d4d4d4" font-family="monospace" font-size="12">bids map</text>
+</svg>

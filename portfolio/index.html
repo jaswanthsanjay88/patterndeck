@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nekkanti Jaswanth Sanjay — On-Device AI Engineer</title>
+<meta name="description" content="Portfolio of Nekkanti Jaswanth Sanjay — On-Device AI Engineer building BIT, llama.kt and privacy-first systems.">
+<style>
+:root{--paper:#f4f1e8;--paper2:#ece7d9;--ink:#14201a;--ink2:#2a3a32;--muted:#6b7a70;--line:#c9c2ae;--line2:#14201a;--green:#0f6b4f;--green2:#12a374;--amber:#d97706;--amber2:#f59e0b;--card:#fffdf6;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--line2);display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:16px;flex-wrap:wrap}
+.brand{font-family:ui-monospace,monospace;font-weight:800;letter-spacing:.04em;font-size:15px}
+.brand span{color:var(--green)}
+.nav{display:flex;gap:18px;font-family:ui-monospace,monospace;font-size:13px;flex-wrap:wrap}
+.nav a{color:var(--ink)}
+.nav a:hover{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+.kicker{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+h1{font-size:clamp(38px,7vw,72px);line-height:.95;letter-spacing:-.02em;font-weight:900}
+h1 em{font-style:italic;color:var(--green)}
+.sub{font-size:clamp(17px,2.4vw,22px);color:var(--ink2);max-width:720px;margin-top:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:2px solid var(--ink);border-radius:999px;font-family:ui-monospace,monospace;font-size:14px;font-weight:700;transition:.2s}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--green);border-color:var(--green);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff;text-decoration:none}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line2);margin-top:36px;background:var(--card)}
+.spec{padding:18px;border-right:1px solid var(--line)}
+.spec:last-child{border-right:none}
+.spec b{font-family:ui-monospace,monospace;font-size:28px;display:block;line-height:1}
+.spec span{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.05;margin-bottom:8px}
+.lead{color:var(--ink2);max-width:680px;margin-bottom:28px;font-size:17px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.card{background:var(--card);border:1.5px solid var(--line2);border-radius:var(--radius);padding:24px;box-shadow:4px 4px 0 var(--line2)}
+.card h3{font-size:22px;margin-bottom:8px}
+.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);padding:4px 9px;border-radius:999px;margin:0 6px 6px 0;background:var(--paper)}
+.tag.amber{background:#fef3c7;border-color:var(--amber);color:#92400e}
+.tag.green{background:#d1fae5;border-color:var(--green);color:#065f46}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proj{background:var(--card);border:1.5px solid var(--line2);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.proj:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--line2)}
+.proj h3{font-size:20px}
+.proj p{color:var(--ink2);font-size:15px;flex:1}
+.proj .meta{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.proj a{font-family:ui-monospace,monospace;font-size:13px;font-weight:700}
+.featured{grid-column:span 3;display:grid;grid-template-columns:1.2fr .8fr;gap:0;padding:0;overflow:hidden}
+.featured .left{padding:28px}
+.featured .right{background:var(--ink);color:#e8f5ee;padding:28px;font-family:ui-monospace,monospace;font-size:13px;line-height:1.9}
+.featured .right b{color:var(--amber2)}
+.phone{max-width:340px;margin:0 auto;border:2px solid var(--line2);border-radius:28px;padding:14px;background:#0b1510;color:#d1fae5;font-family:ui-monospace,monospace}
+.phone .bar{display:flex;justify-content:space-between;font-size:11px;color:#6ee7b7;margin-bottom:12px}
+.bubble{border-radius:14px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5}
+.bubble.user{background:#1e3a2f;margin-left:36px}
+.bubble.ai{background:#16281f;border:1px solid #2a4a3a;margin-right:36px}
+.pill{display:inline-block;background:#064e3b;color:#6ee7b7;padding:2px 8px;border-radius:999px;font-size:11px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.timeline{display:grid;gap:0;border-left:2px solid var(--line2);margin-left:8px;padding-left:24px}
+.tl{position:relative;padding:14px 0}
+.tl::before{content:"";position:absolute;left:-31px;top:22px;width:12px;height:12px;background:var(--amber2);border:2px solid var(--ink);border-radius:50%}
+.tl time{font-family:ui-monospace,monospace;font-size:12px;color:var(--green);font-weight:700}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.skill h4{font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;color:var(--green)}
+.cert{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cert b{font-size:17px}
+.cert span{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
+.contact-box{background:var(--ink);color:#e8f5ee;border-radius:18px;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.contact-box h2{color:#fff}
+.contact-box p{color:#a7c4b5}
+.contact-links{display:grid;gap:10px}
+.clink{display:flex;justify-content:space-between;align-items:center;background:#1e3329;border:1px solid #2f5240;color:#e8f5ee;padding:14px 16px;border-radius:12px;font-family:ui-monospace,monospace;font-size:14px}
+.clink:hover{background:#24402f;text-decoration:none}
+footer{padding:28px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.fbtn{font-family:ui-monospace,monospace;font-size:13px;padding:8px 14px;border:1.5px solid var(--line2);border-radius:999px;background:transparent;cursor:pointer;font-weight:700}
+.fbtn.active{background:var(--ink);color:#fff}
+@media(max-width:900px){.specs{grid-template-columns:repeat(2,1fr)}.spec:nth-child(2){border-right:none}.proj-grid{grid-template-columns:1fr 1fr}.featured{grid-column:span 2;grid-template-columns:1fr}.grid2,.contact-box{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.proj-grid,.skills{grid-template-columns:1fr}.featured{grid-column:span 1}.specs{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="brand">NJS<span>.</span>DEV <span style="color:var(--muted);font-weight:400">/ datasheet 2026</span></div>
+<nav class="nav"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="wrap">
+<!-- HERO -->
+<div class="hero">
+<p class="kicker">Nekkanti Jaswanth Sanjay — Vadodara, India</p>
+<h1>AI that runs<br><em>on your phone,</em><br>not in someone else's cloud.</h1>
+<p class="sub">I'm Jaswanth — a B.Tech Computer Engineering student at Parul University building <strong>on-device AI systems</strong>, privacy-first apps, and agentic tools from the ground up. If it needs a server to think, I probably rebuilt it to run locally.</p>
+<div class="cta">
+<a class="btn btn-primary" href="https://github.com/jaswanthsanjay88/Bit" target="_blank" rel="noopener">▶ Try BIT on GitHub</a>
+<a class="btn btn-ghost" href="#projects">See the work ↓</a>
+<a class="btn btn-ghost" href="https://t.me/suntzu_png" target="_blank" rel="noopener">Telegram ↗</a>
+</div>
+<div class="specs">
+<div class="spec"><b>51</b><span>Public repos</span></div>
+<div class="spec"><b>25★</b><span>BIT — flagship app</span></div>
+<div class="spec"><b>2027–28</b><span>B.Tech graduating</span></div>
+<div class="spec"><b>0</b><span>Cloud round-trips*</span></div>
+</div>
+<p class="mono" style="font-size:11px;color:var(--muted);margin-top:8px">*for local inference. BIT also supports remote APIs when you choose them.</p>
+</div>
+
+<!-- ABOUT / PHILOSOPHY -->
+<section id="work">
+<h2>The philosophy is simple: your data stays yours.</h2>
+<p class="lead">Most AI apps ship your prompts to a datacenter. I build the opposite — models quantized to GGUF, running on the NPU in your pocket, with encrypted backups and memory that never leaves the device unless you export it.</p>
+<div class="grid2">
+<div class="card">
+<h3>What I actually do</h3>
+<p style="color:var(--ink2)">I take ideas from <em>“can this even run on a phone?”</em> to a working app — model inference, UI, and architecture, end to end. Kotlin + C++ JNI for the engine, Jetpack Compose for the interface, and a healthy suspicion of anything that phones home.</p>
+<div style="margin-top:16px">
+<span class="tag green">On-device LLM inference</span><span class="tag">MCP agents</span><span class="tag">Privacy-first</span><span class="tag amber">Android · Kotlin · C++</span><span class="tag">Local RAG</span><span class="tag">GGUF / llama.cpp</span>
+</div>
+<p class="mono" style="margin-top:18px;font-size:13px;background:var(--paper2);padding:14px;border-radius:10px;border:1px solid var(--line)">$ whoami<br><span style="color:var(--green)">jaswanth_sanjay</span> — on-device AI engineer<br>$ motto<br><span style="color:var(--amber)">"Building the ASI is Future Goal."</span></p>
+</div>
+<div>
+<div class="phone">
+<div class="bar"><span>BIT · offline</span><span>● ● ●</span></div>
+<div class="bubble user">Summarise this PDF — offline, please.</div>
+<div class="bubble ai">Done. Indexed locally with hybrid vector + BM25 search. Nothing left the device.<span class="pill">tool: rag_search ✓</span></div>
+<div class="bubble user">Now generate an image of it.</div>
+<div class="bubble ai">Stable Diffusion 1.5 running on-device via native engine…<span class="pill">diffusion ✓</span></div>
+<p style="font-size:11px;color:#6ee7b7;margin-top:10px;text-align:center">— BIT chat, tool-call trace UI —</p>
+</div>
+<p style="text-align:center;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);margin-top:10px">BIT · Google Play · F-Droid ready · Apache-2.0</p>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Selected work</h2>
+<p class="lead">Flagship first, then the rest of the bench. Filter by what you're looking for.</p>
+<div class="filter" id="filters">
+<button class="fbtn active" data-f="all">All</button>
+<button class="fbtn" data-f="ai">On-device AI</button>
+<button class="fbtn" data-f="android">Android</button>
+<button class="fbtn" data-f="web">Web / Tools</button>
+<button class="fbtn" data-f="privacy">Privacy &amp; Security</button>
+</div>
+<div class="proj-grid" id="projGrid">
+
+<article class="proj featured" data-cat="ai android">
+<div class="left">
+<span class="tag amber">Flagship · 25★</span> <span class="tag green">Google Play</span>
+<h3 style="font-size:30px;margin-top:10px">BIT — On-Device AI Assistant for Android</h3>
+<p>A privacy-first AI assistant that runs LLMs, vision models, image generation, document retrieval (RAG), and speech synthesis <strong>entirely on-device</strong>. No data leaves the phone. No cloud dependency. No subscription.</p>
+<p style="margin-top:10px">Built on my own <strong>llama.kt SDK</strong> — a Kotlin wrapper around native C++ inference. Supports Llama, Mistral, Gemma, Phi &amp; Qwen GGUF models, grammar-constrained tool calling (GBNF), CLIP vision, Stable Diffusion 1.5, hybrid RAG, long-term memory with decay curves, ONNX TTS, and AES-256-GCM encrypted backups. Android 10+, ARM64 &amp; x86_64.</p>
+<div style="margin-top:14px"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">C++ / JNI</span><span class="tag">llama.cpp</span><span class="tag">GGUF</span></div>
+<p style="margin-top:16px;display:flex;gap:14px;flex-wrap:wrap"><a href="https://github.com/jaswanthsanjay88/Bit" target="_blank" rel="noopener">GitHub ↗</a><a href="https://play.google.com/store/apps/details?id=com.bit.agent" target="_blank" rel="noopener">Google Play ↗</a><a href="https://bit.jaswanthsanjay.me" target="_blank" rel="noopener">bit.jaswanthsanjay.me ↗</a></p>
+</div>
+<div class="right">
+<b>// architecture, briefly</b><br>
+UI&nbsp;&nbsp;&nbsp;Compose + MVVM · StateFlow<br>
+Svc&nbsp;&nbsp;Foreground worker keeps<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;native engine pinned in RAM<br>
+Core&nbsp;llama.kt → JNI → llama.cpp<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mmap: 8GB model on 6GB RAM<br>
+Tools&nbsp;2-stage routing + GBNF<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;guarantees valid JSON<br>
+RAG&nbsp;&nbsp;vector + BM25, on-device<br>
+Vault&nbsp;episodic memory, decay<br>
+Crypto AES-256-GCM · Keystore<br>
+<br><b>min:</b> 6GB RAM · 4GB free<br><b>rec:</b> 8–12GB · Snapdragon 8 Gen 1+
+</div>
+</article>
+
+<article class="proj" data-cat="ai android">
+<span class="tag green">Inference engine · 4★</span>
+<h3>llama.kt</h3>
+<p>A Kotlin-native inference engine that runs LLMs entirely on-device (mobile). Hardware offload to Qualcomm QNN / MediaTek NeuroPilot / Vulkan, speculative draft-verification (~2× on structured text), dynamic RAM swapping to prevent OOM, sliding KV-cache windows, and type-safe JSON-schema generation. Built for the Tata Technologies InnoVent-27 hackathon — “AI at the Edge” for Industrial, Automotive &amp; Aerospace.</p>
+<div><span class="tag">Kotlin</span><span class="tag">C++</span><span class="tag">QNN / Vulkan</span></div>
+<div class="meta"><span>Kotlin · MIT</span><a href="https://github.com/jaswanthsanjay88/llama.kt" target="_blank" rel="noopener">View ↗</a></div>
+</article>
+
+<article class="proj" data-cat="privacy web android">
+<span class="tag amber">Privacy · E2E encrypted</span>
+<h3>ShadowText</h3>
+<p>Zero-knowledge, end-to-end encrypted messaging. Tor for transport privacy, TweetNaCl for crypto, Next.js frontend, Supabase/Firebase backend. Built around one rule: <em>the server should never be able to read your messages.</em></p>
+<div><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tor · TweetNaCl</span></div>
+<div class="meta"><span>Web + Android</span><a href="https://github.com/jaswanthsanjay88/ShadowText-Android" target="_blank" rel="noopener">View ↗</a></div>
+</article>
+
+<article class="proj" data-cat="ai web">
+<span class="tag">RAG assistant</span>
+<h3>AskAtharva</h3>
+<p>RAG-based assistant using Ollama / LLaMA-3 with a Firestore vector store and a custom card-based chat UI. Plus the <strong>Atharva MCP Agent</strong> — a local LLaMA-3 agent wired over MCP with email, calendar, and web-search tools. One of my early deep dives into agentic tool-use.</p>
+<div><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">MCP</span></div>
+<div class="meta"><span>Agents</span><a href="https://github.com/jaswanthsanjay88/Atharva-AI-Agent" target="_blank" rel="noopener">View ↗</a></div>
+</article>
+
+<article class="proj" data-cat="ai android">
+<span class="tag">Android · MVVM</span>
+<h3>AI Call Assistant</h3>
+<p>Android app (MVVM, Room DB, Google Cloud APIs) for call handling and assistance — on-device where it counts, cloud APIs only where they earn their keep.</p>
+<div><span class="tag">Kotlin</span><span class="tag">Room</span><span class="tag">MVVM</span></div>
+<div class="meta"><span>Android</span><a href="https://github.com/jaswanthsanjay88" target="_blank" rel="noopener">GitHub ↗</a></div>
+</article>
+
+<article class="proj" data-cat="ai web">
+<span class="tag">Remote sensing · ISRO BAH 2026</span>
+<h3>SAR–Optical Fusion Engine</h3>
+<p>Cloud-removal pipeline for satellite imagery combining Sentinel-1/2 data with diffusion models / GANs (U-Net, PyTorch, GDAL). Built for ISRO BAH 2026 — making imagery usable when the sky won't cooperate.</p>
+<div><span class="tag">PyTorch</span><span class="tag">GDAL</span><span class="tag">Diffusion</span></div>
+<div class="meta"><span>ML / Vision</span><a href="https://github.com/jaswanthsanjay88" target="_blank" rel="noopener">GitHub ↗</a></div>
+</article>
+
+<article class="proj" data-cat="web privacy">
+<span class="tag">Tools people actually use</span>
+<h3>DistillJar · Tornet · pencrypt</h3>
+<p><strong>DistillJar</strong> — AI-powered PDF distillation &amp; knowledge extraction. <strong>Tornet</strong> — automated Tor IP rotation for privacy, cross-platform. <strong>pencrypt</strong> — USB password protection with AES encryption. Small tools, sharp edges.</p>
+<div><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">AES</span></div>
+<div class="meta"><span>2★ each</span><a href="https://github.com/jaswanthsanjay88/DistillJar" target="_blank" rel="noopener">View ↗</a></div>
+</article>
+
+</div>
+<p class="mono" style="font-size:12px;color:var(--muted);margin-top:16px">+ 40 more repos on GitHub — gesture-controlled mouse, FreeClaw (Go), Terminal-Portfolio, Weather-app, and whatever I'm shipping this week.</p>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+<h2>Stack &amp; certifications</h2>
+<p class="lead">The bench I reach for, and the paper that proves I read the manual.</p>
+<div class="skills">
+<div class="skill"><h4>On-device AI</h4><p>Kotlin-native inference (llama.kt) · llama.cpp / GGUF · GBNF grammar decoding · QNN / NeuroPilot / Vulkan offload · Whisper · CLIP · Stable Diffusion · ONNX Runtime</p></div>
+<div class="skill"><h4>Android</h4><p>Jetpack Compose · MVVM · StateFlow · Foreground services · Room · JNI / C++ · Material 3 · Haze liquid-glass · SharedTransitionLayout</p></div>
+<div class="skill"><h4>Web &amp; backend</h4><p>Next.js · React · TypeScript · Supabase · Firebase / Firestore · Docker · LangChain · MCP servers &amp; agents</p></div>
+<div class="skill"><h4>Languages</h4><p>Python · Kotlin · C++ · TypeScript / JavaScript · Java · Go (FreeClaw)</p></div>
+<div class="skill"><h4>Privacy &amp; crypto</h4><p>AES-256-GCM · Android Keystore · TweetNaCl · Tor transport · zero-knowledge design · encrypted backups (.tnbackup)</p></div>
+<div class="skill"><h4>Interests</h4><p>On-device LLM inference · MCP-based agentic workflows · privacy-first architecture · cross-platform delivery (Android, web, Telegram)</p></div>
+</div>
+<div style="margin-top:28px">
+<div class="cert"><div><b>Oracle Cloud — Generative AI</b><br><span>Certified</span></div><span>Oracle</span></div>
+<div class="cert"><div><b>AWS Data Engineering</b><br><span>Certified</span></div><span>Amazon Web Services</span></div>
+<div class="cert"><div><b>Hugging Face — Agents</b><br><span>Certified</span></div><span>Hugging Face</span></div>
+</div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+<h2>Journey</h2>
+<p class="lead">From “can a phone even do this?” to shipping it on Google Play.</p>
+<div class="grid2">
+<div class="timeline">
+<div class="tl"><time>2021</time><h3>First commits</h3><p style="color:var(--ink2)">Joined GitHub (@jaswanthsanjay88). The repo count starts climbing and never really stops.</p></div>
+<div class="tl"><time>Parul University · B.Tech CSE '27–28</time><h3>Building in public</h3><p style="color:var(--ink2)">ShadowText (zero-knowledge messaging), AskAtharva (RAG + MCP agent), and a shelf of tools — Tornet, pencrypt, DistillJar — while studying Computer Engineering in Vadodara.</p></div>
+<div class="tl"><time>2026</time><h3>BIT &amp; llama.kt</h3><p style="color:var(--ink2)">BIT ships to Google Play with F-Droid metadata. llama.kt targets edge deployment (Industrial / Automotive / Aerospace) for Tata Technologies InnoVent-27. SAR–Optical Fusion built for ISRO BAH 2026.</p></div>
+<div class="tl"><time>Now</time><h3>Currently building</h3><p style="color:var(--ink2)">BIT · llama.kt · ShadowText · a fine-tuning dataset for Atharva AI. Always exploring new ways to automate tasks and build intelligent systems.</p></div>
+</div>
+<div class="card">
+<h3>By the numbers</h3>
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Public repositories</td><td><strong>51</strong></td></tr>
+<tr><td>BIT stars / forks</td><td><strong>25★ · 3 forks</strong></td></tr>
+<tr><td>GitHub followers</td><td><strong>23</strong></td></tr>
+<tr><td>On GitHub since</td><td><strong>Aug 2021</strong></td></tr>
+<tr><td>University</td><td><strong>Parul University, Vadodara</strong></td></tr>
+<tr><td>Degree</td><td><strong>B.Tech Computer Engineering '27–28</strong></td></tr>
+</table>
+<p style="margin-top:16px"><a href="https://github.com/jaswanthsanjay88?tab=repositories" target="_blank" rel="noopener" class="mono" style="font-size:13px;font-weight:700">Browse all 51 repos ↗</a></p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="border-bottom:none">
+<div class="contact-box">
+<div>
+<h2>Let's build something that runs locally.</h2>
+<p style="margin-top:12px">Open to collaborations, hackathons, and interesting problems at the edge. The fastest way to reach me is Telegram or GitHub — I actually read both.</p>
+<p class="mono" style="margin-top:18px;font-size:13px;color:#6ee7b7">jaswanthsanjay88@gmail.com</p>
+</div>
+<div class="contact-links">
+<a class="clink" href="https://github.com/jaswanthsanjay88" target="_blank" rel="noopener"><span>GitHub — @jaswanthsanjay88</span><span>↗</span></a>
+<a class="clink" href="https://t.me/suntzu_png" target="_blank" rel="noopener"><span>Telegram — @suntzu_png</span><span>↗</span></a>
+<a class="clink" href="https://www.jaswanthsanjay.me" target="_blank" rel="noopener"><span>jaswanthsanjay.me</span><span>↗</span></a>
+<a class="clink" href="https://bit.jaswanthsanjay.me" target="_blank" rel="noopener"><span>BIT — bit.jaswanthsanjay.me</span><span>↗</span></a>
+<a class="clink" href="https://play.google.com/store/apps/details?id=com.bit.agent" target="_blank" rel="noopener"><span>BIT on Google Play</span><span>↗</span></a>
+</div>
+</div>
+</section>
+
+<footer>
+<span>© 2026 Nekkanti Jaswanth Sanjay · Vadodara, India</span>
+<span>“Building the ASI is Future Goal.”</span>
+<span>Built on-device, naturally.</span>
+</footer>
+</div>
+
+<script>
+var state={filter:'all'};
+var grid=document.getElementById('projGrid');
+var cards=Array.prototype.slice.call(grid.querySelectorAll('.proj'));
+function render(){
+  cards.forEach(function(c){
+    var show = state.filter==='all' || (c.getAttribute('data-cat')||'').split(' ').indexOf(state.filter)>-1;
+    c.style.display = show ? '' : 'none';
+  });
+}
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('.fbtn'); if(!b) return;
+  document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('active')});
+  b.classList.add('active');
+  state.filter=b.getAttribute('data-f');
+  render();
+});
+render();
+</script>
+</body>
+</html>

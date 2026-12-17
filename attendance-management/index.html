@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">📋</div>
+        <div class="brand-text">Attendance<span>Pro</span></div>
+      </div>
+      <ul class="nav-list">
+        <li>
+          <a href="#" data-section="dashboard" class="nav-link active" id="nav-dashboard">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="people" class="nav-link" id="nav-people">
+            <span class="nav-icon">👥</span>
+            <span class="nav-label">Manage People</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="mark" class="nav-link" id="nav-mark">
+            <span class="nav-icon">✅</span>
+            <span class="nav-label">Mark Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="records" class="nav-link" id="nav-records">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Attendance Records</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-section="reports" class="nav-link" id="nav-reports">
+            <span class="nav-icon">📈</span>
+            <span class="nav-label">Reports</span>
+          </a>
+        </li>
+      </ul>
+      <div class="nav-footer">
+        <button class="btn btn-outline btn-full" onclick="clearAllData()">Clear All Data</button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="app-header">
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle">Track, manage, and report attendance</p>
+      </header>
+
+      <!-- Dashboard Section -->
+      <section id="section-dashboard" class="section card active">
+        <h2 class="section-title">Dashboard Overview</h2>
+        <div class="stats-grid" id="dashboard-stats">
+          <div class="stat-card stat-primary">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Total People</div>
+          </div>
+          <div class="stat-card stat-success">
+            <div class="stat-value" id="stat-present">0</div>
+            <div class="stat-label">Present Today</div>
+          </div>
+          <div class="stat-card stat-danger">
+            <div class="stat-value" id="stat-absent">0</div>
+            <div class="stat-label">Absent Today</div>
+          </div>
+          <div class="stat-card stat-warning">
+            <div class="stat-value" id="stat-late">0</div>
+            <div class="stat-label">Late Today</div>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last Marked</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Manage People Section -->
+      <section id="section-people" class="section card">
+        <div class="section-header">
+          <h2 class="section-title">Manage People</h2>
+          <button class="btn btn-primary" onclick="openAddPersonModal()">+ Add Person</button>
+        </div>
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="emp-name" class="form-input" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Employee / Student ID</label>
+              <input type="text" id="emp-id" class="form-input" placeholder="EMP-001">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Role</label>
+              <select id="emp-role" class="form-input">
+                <option value="Employee">Employee</option>
+                <option value="Student">Student</option>
+                <option value="Staff">Staff</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="addPerson()">Add Person</button>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Role</th>
+                <th>Date Added</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="employees-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Mark Attendance Section -->
+      <section id="section-mark" class="section card">
+        <h2 class="section-title">Mark Attendance</h2>
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label">Select Person</label>
+              <select id="mark-person" class="form-input">
+                <option value="">-- Select Person --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select id="mark-status" class="form-input">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Late">Late</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date</label>
+              <input type="date" id="mark-date" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes</label>
+              <input type="text" id="mark-notes" class="form-input" placeholder="Optional notes">
+            </div>
+          </div>
+          <button class="btn btn-success btn-full" onclick="markAttendance()">Mark Attendance</button>
+        </div>
+      </section>
+
+      <!-- Attendance Records Section -->
+      <section id="section-records" class="section card">
+        <h2 class="section-title">Attendance Records</h2>
+        <div class="filter-card">
+          <div class="filter-row">
+            <div class="form-group">
+              <input type="text" id="filter-name" class="form-input" placeholder="Search by name..." oninput="renderRecords()">
+            </div>
+            <div class="form-group">
+              <select id="filter-status" class="form-input" onchange="renderRecords()">
+                <option value="">All Statuses</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Late">Late</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <input type="date" id="filter-date" class="form-input" onchange="renderRecords()">
+            </div>
+            <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="records-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reports Section -->
+      <section id="section-reports" class="section card">
+        <h2 class="section-title">Reports</h2>
+        <div class="stats-grid">
+          <div class="stat-card stat-info">
+            <div class="stat-value" id="rep-total-records">0</div>
+            <div class="stat-label">Total Records</div>
+          </div>
+          <div class="stat-card stat-success">
+            <div class="stat-value" id="rep-present">0</div>
+            <div class="stat-label">Present</div>
+          </div>
+          <div class="stat-card stat-danger">
+            <div class="stat-value" id="rep-absent">0</div>
+            <div class="stat-label">Absent</div>
+          </div>
+          <div class="stat-card stat-warning">
+            <div class="stat-value" id="rep-late">0</div>
+            <div class="stat-label">Late</div>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Late</th>
+                <th class="text-center">Attendance %</th>
+              </tr>
+            </thead>
+            <tbody id="reports-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Person Modal -->
+  <div class="modal-overlay" id="add-person-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Person</h3>
+        <button class="btn-close" onclick="closeAddPersonModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="modal-emp-name" class="form-input" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Employee / Student ID</label>
+          <input type="text" id="modal-emp-id" class="form-input" placeholder="EMP-001">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select id="modal-emp-role" class="form-input">
+            <option value="Employee">Employee</option>
+            <option value="Student">Student</option>
+            <option value="Staff">Staff</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeAddPersonModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="addPersonFromModal()">Add Person</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

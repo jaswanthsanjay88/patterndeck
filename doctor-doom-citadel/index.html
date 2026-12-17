@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOOM — Sovereign of Latveria | Victor Von Doom</title>
+<meta name="description" content="An interactive, cinematic tribute to Doctor Doom. There is only Doom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════ PRELOADER : MASK SHUTTER ══════════ -->
+<div id="preloader" aria-hidden="true">
+  <div class="shutter shutter-l"></div>
+  <div class="shutter shutter-r"></div>
+  <div class="pre-core">
+    <svg class="pre-mask" viewBox="0 0 120 150" fill="none" aria-hidden="true">
+      <path d="M60 6 L104 26 V78 C104 112 86 134 60 144 C34 134 16 112 16 78 V26 Z" stroke="#8D99AE" stroke-width="3"/>
+      <path d="M30 62 L52 70 L30 78 Z" fill="#00FF66"/>
+      <path d="M90 62 L68 70 L90 78 Z" fill="#00FF66"/>
+      <path d="M60 92 V118 M46 104 H74" stroke="#D4AF37" stroke-width="3"/>
+    </svg>
+    <p class="pre-text">FORGING THE MASK</p>
+    <div class="pre-bar"><span id="preBarFill"></span></div>
+    <p class="pre-pct" id="prePct">0%</p>
+  </div>
+  <div class="pre-burst" id="preBurst"></div>
+</div>
+
+<!-- ══════════ FIXED LAYERS ══════════ -->
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+<canvas id="ember-canvas" aria-hidden="true"></canvas>
+<div class="arcane-field" aria-hidden="true">
+  <div class="arcane-ring ring-a" data-arcane="0.35"></div>
+  <div class="arcane-ring ring-b" data-arcane="-0.22"></div>
+  <div class="arcane-ring ring-c" data-arcane="0.12"></div>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"><span class="cursor-core"></span></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-head" id="siteHead">
+  <a class="brand magnetic" href="#top" aria-label="Doom home">
+    <svg viewBox="0 0 120 150" class="brand-mark" aria-hidden="true"><path d="M60 6 L104 26 V78 C104 112 86 134 60 144 C34 134 16 112 16 78 V26 Z" fill="none" stroke="#D4AF37" stroke-width="6"/><path d="M30 62 L52 70 L30 78 Z" fill="#00FF66"/><path d="M90 62 L68 70 L90 78 Z" fill="#00FF66"/></svg>
+    <span class="brand-word">DOOM</span>
+    <span class="brand-sub">LATVERIA</span>
+  </a>
+  <nav class="main-nav" aria-label="Primary">
+    <a href="#sovereign" class="magnetic">Sovereign</a>
+    <a href="#armor" class="magnetic">Armor</a>
+    <a href="#arsenal" class="magnetic">Arsenal</a>
+    <a href="#dossier" class="magnetic">Dossier</a>
+  </nav>
+  <button id="audioToggle" class="audio-btn magnetic" aria-pressed="false" aria-label="Toggle Doctor Doom theme music">
+    <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="audio-label">DOOM THEME</span>
+    <span class="audio-state" id="audioState">OFF</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="runes" aria-hidden="true">
+      <span style="--x:8%;--d:0s">ᚦ</span><span style="--x:18%;--d:2s">ᚱ</span><span style="--x:82%;--d:1s">ᚨ</span>
+      <span style="--x:90%;--d:3s">ᛟ</span><span style="--x:26%;--d:4s">✦</span><span style="--x:72%;--d:2.6s">ᛞ</span>
+      <span style="--x:44%;--d:1.4s">ᚹ</span><span style="--x:60%;--d:3.4s">ᛗ</span>
+    </div>
+
+    <div class="hero-mask-wrap" id="heroMaskWrap">
+      <div class="hero-halo" aria-hidden="true"></div>
+      <svg class="doom-mask" viewBox="0 0 300 380" role="img" aria-label="Stylized mask of Doctor Doom">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E8EDF2"/><stop offset=".35" stop-color="#8D99AE"/>
+            <stop offset=".62" stop-color="#4A5568"/><stop offset="1" stop-color="#C7D0DB"/>
+          </linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F1D27A"/><stop offset="1" stop-color="#8A6D1F"/>
+          </linearGradient>
+          <radialGradient id="eyeGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#B6FFD1"/><stop offset="1" stop-color="#00FF66" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M150 14 L262 66 V196 C262 282 214 340 150 366 C86 340 38 282 38 196 V66 Z" fill="url(#steel)" stroke="#0B0D0C" stroke-width="4"/>
+        <path d="M150 14 L262 66 V196 C262 282 214 340 150 366 C86 340 38 282 38 196 V66 Z" fill="none" stroke="#00FF66" stroke-opacity=".35" stroke-width="1.5"/>
+        <path d="M150 34 L238 76 V194 C238 264 200 314 150 338 C100 314 62 264 62 194 V76 Z" fill="none" stroke="#1B1F1D" stroke-width="2" opacity=".55"/>
+        <path d="M74 150 L128 168 L74 188 Z" fill="#070908"/>
+        <path d="M226 150 L172 168 L226 188 Z" fill="#070908"/>
+        <path d="M74 150 L128 168 L74 188 Z" fill="url(#eyeGlow)"/>
+        <path d="M226 150 L172 168 L226 188 Z" fill="url(#eyeGlow)"/>
+        <circle cx="100" cy="168" r="5" fill="#00FF66" class="eye-pulse"/>
+        <circle cx="200" cy="168" r="5" fill="#00FF66" class="eye-pulse"/>
+        <path d="M150 196 V252" stroke="#2A2F2C" stroke-width="5"/>
+        <path d="M118 268 H182 M132 288 H168" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150 34 V70 M96 52 L118 84 M204 52 L182 84" stroke="#D4AF37" stroke-width="3" opacity=".8"/>
+        <path d="M62 120 H238" stroke="#0F5132" stroke-width="2" opacity=".7"/>
+      </svg>
+      <div class="hero-mask-shadow" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-copy">
+      <p class="hero-kicker reveal">VICTOR VON DOOM · SOVEREIGN OF LATVERIA</p>
+      <h1 class="glitch" data-text="THERE IS ONLY DOOM.">THERE IS ONLY DOOM.</h1>
+      <p class="hero-sub reveal">Scientist. Sorcerer. Monarch. The man who looked into the abyss of science and sorcery — and made both kneel.</p>
+      <div class="hero-ctas reveal">
+        <a href="#sovereign" class="btn btn-primary magnetic"><span>Enter the Citadel</span></a>
+        <a href="#armor" class="btn btn-ghost magnetic"><span>Inspect the Armor</span></a>
+      </div>
+    </div>
+
+    <div class="hud-corner hud-tl" aria-hidden="true"><span>LAT 42.7° N</span><span>LON 23.3° E</span></div>
+    <div class="hud-corner hud-tr" aria-hidden="true"><span>THREAT INDEX</span><strong>OMEGA</strong></div>
+    <div class="hud-corner hud-bl" aria-hidden="true"><span>ARCANE FIELD</span><strong class="flicker">STABLE</strong></div>
+    <div class="hud-corner hud-br" aria-hidden="true"><span>CITADEL UPLINK</span><strong>ENCRYPTED</strong></div>
+    <a class="scroll-cue magnetic" href="#sovereign" aria-label="Scroll to Sovereign section"><span class="scroll-line"></span><span>DESCEND</span></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>LATVERIA ✦ SOVEREIGN ✦ SORCERER ✦ SCIENTIST ✦ THERE IS ONLY DOOM ✦ LATVERIA ✦ SOVEREIGN ✦ SORCERER ✦ SCIENTIST ✦ THERE IS ONLY DOOM ✦&nbsp;</span>
+    <span>LATVERIA ✦ SOVEREIGN ✦ SORCERER ✦ SCIENTIST ✦ THERE IS ONLY DOOM ✦ LATVERIA ✦ SOVEREIGN ✦ SORCERER ✦ SCIENTIST ✦ THERE IS ONLY DOOM ✦&nbsp;</span>
+  </div></div>
+
+  <!-- ══════════ SOVEREIGN TIMELINE ══════════ -->
+  <section class="section" id="sovereign">
+    <header class="sec-head reveal">
+      <p class="sec-kicker">01 — LORE &amp; ORIGIN</p>
+      <h2>The Sovereign of Latveria</h2>
+      <p class="sec-lede">Select a milestone. The Citadel schematic will transform to match the era.</p>
+    </header>
+    <div class="timeline">
+      <div class="tl-list reveal" role="tablist" aria-label="Doom milestones">
+        <button class="tl-item magnetic is-active" data-era="0" role="tab" aria-selected="true"><span class="tl-year">c. 1961</span><span class="tl-name">The Accident</span><span class="tl-tag">ORIGIN</span></button>
+        <button class="tl-item magnetic" data-era="1" role="tab" aria-selected="false"><span class="tl-year">THE FORGING</span><span class="tl-name">Forging the Armor</span><span class="tl-tag">REBIRTH</span></button>
+        <button class="tl-item magnetic" data-era="2" role="tab" aria-selected="false"><span class="tl-year">THE CONQUEST</span><span class="tl-name">Conquering Latveria</span><span class="tl-tag">CROWN</span></button>
+        <button class="tl-item magnetic" data-era="3" role="tab" aria-selected="false"><span class="tl-year">BATTLEWORLD</span><span class="tl-name">God Emperor</span><span class="tl-tag">APOTHEOSIS</span></button>
+      </div>
+      <article class="tl-panel reveal" id="tlPanel">
+        <div class="tl-visual" id="tlVisual" data-mode="accident">
+          <div class="tl-ring"></div>
+          <svg viewBox="0 0 200 240" class="tl-schematic" aria-hidden="true">
+            <path d="M100 12 L168 42 V118 C168 172 138 208 100 226 C62 208 32 172 32 118 V42 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M58 96 L88 106 L58 116 Z M142 96 L112 106 L142 116 Z" fill="currentColor"/>
+            <path d="M100 140 V176 M76 160 H124" stroke="currentColor" stroke-width="3"/>
+            <circle cx="100" cy="120" r="74" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 7" opacity=".6"/>
+          </svg>
+          <span class="tl-scan" aria-hidden="true"></span>
+          <span class="tl-mode-label" id="tlModeLabel">SCHEMATIC // ACCIDENT</span>
+        </div>
+        <div class="tl-copy">
+          <h3 id="tlTitle">The Accident</h3>
+          <p id="tlBody"></p>
+          <div class="tl-stats" id="tlStats"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════ ARMOR HUD ══════════ -->
+  <section class="section" id="armor">
+    <header class="sec-head reveal">
+      <p class="sec-kicker">02 — INTERACTIVE BLUEPRINT</p>
+      <h2>Armor &amp; Sorcery HUD</h2>
+      <p class="sec-lede">Tap a glowing hotspot. Science and dark magic, fused in titanium and spellwork.</p>
+    </header>
+    <div class="hud-layout">
+      <div class="suit-stage reveal" id="suitStage">
+        <div class="suit-glow" aria-hidden="true"></div>
+        <svg class="suit-svg" viewBox="0 0 320 520" role="img" aria-label="Diagram of Doctor Doom armor">
+          <path d="M160 18 L214 44 V108 C214 142 190 162 160 172 C130 162 106 142 106 108 V44 Z" fill="#23282B" stroke="#8D99AE" stroke-width="2"/>
+          <path d="M128 92 L152 100 L128 110 Z M192 92 L168 100 L192 110 Z" fill="#00FF66"/>
+          <path d="M160 172 L238 196 L262 330 L214 348 L196 250 L196 430 L172 430 L160 300 L148 430 L124 430 L124 250 L106 348 L58 330 L82 196 Z" fill="#1A1E20" stroke="#8D99AE" stroke-width="2"/>
+          <path d="M160 196 L206 214 L198 292 L160 308 L122 292 L114 214 Z" fill="#0F5132" stroke="#00FF66" stroke-width="1.5"/>
+          <circle cx="160" cy="250" r="17" fill="none" stroke="#D4AF37" stroke-width="3"/>
+          <circle cx="160" cy="250" r="7" fill="#00FF66"/>
+          <path d="M82 196 L40 300 L64 430 L96 430 L92 300 Z M238 196 L280 300 L256 430 L224 430 L228 300 Z" fill="#10151A" stroke="#0F5132" stroke-width="1.5"/>
+          <path d="M58 330 h34 v52 H58 Z M228 330 h34 v52 h-34 Z" fill="#2B3236" stroke="#8D99AE"/>
+        </svg>
+        <button class="hotspot magnetic" style="--hx:50%;--hy:19%" data-part="mask" aria-label="The Iron Mask"><span></span></button>
+        <button class="hotspot magnetic" style="--hx:50%;--hy:48%" data-part="chest" aria-label="Arc-Tech Chestplate"><span></span></button>
+        <button class="hotspot magnetic" style="--hx:19%;--hy:68%" data-part="gauntlet" aria-label="Titanium Gauntlets"><span></span></button>
+        <button class="hotspot magnetic" style="--hx:82%;--hy:62%" data-part="cloak" aria-label="Mystic Cloak"><span></span></button>
+        <p class="suit-hint">SELECT HOTSPOT ▸</p>
+      </div>
+      <aside class="hud-card reveal" id="hudCard" aria-live="polite">
+        <p class="hud-card-kicker" id="hudKicker">SYSTEM 01 // IDENTITY</p>
+        <h3 id="hudTitle">The Iron Mask</h3>
+        <p id="hudBody"></p>
+        <div class="hud-meters" id="hudMeters"></div>
+        <p class="hud-foot" id="hudFoot"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ══════════ ARSENAL ══════════ -->
+  <section class="section" id="arsenal">
+    <header class="sec-head reveal">
+      <p class="sec-kicker">03 — THE DOOMBOTS ARSENAL</p>
+      <h2>Inventions of the Citadel</h2>
+      <p class="sec-lede">Hover to tilt. Every device obeys one mind.</p>
+    </header>
+    <div class="arsenal-grid" id="arsenalGrid"></div>
+  </section>
+
+  <!-- ══════════ DOSSIER ══════════ -->
+  <section class="section" id="dossier">
+    <header class="sec-head reveal">
+      <p class="sec-kicker">04 — LATVERIAN INTELLIGENCE</p>
+      <h2>Rivalries &amp; Threats Dossier</h2>
+      <p class="sec-lede">Classified terminal. Hover the redactions to declassify.</p>
+    </header>
+    <div class="terminal reveal">
+      <div class="term-bar">
+        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-title">LATVERIA // INTELLIGENCE TERMINAL — CLEARANCE: SOVEREIGN</span>
+        <span class="term-live">● LIVE</span>
+      </div>
+      <div class="term-tabs" role="tablist" aria-label="Dossiers">
+        <button class="term-tab magnetic is-active" data-dossier="reed" role="tab" aria-selected="true">REED RICHARDS</button>
+        <button class="term-tab magnetic" data-dossier="avengers" role="tab" aria-selected="false">THE AVENGERS</button>
+        <button class="term-tab magnetic" data-dossier="mephisto" role="tab" aria-selected="false">MEPHISTO</button>
+      </div>
+      <div class="term-body">
+        <div class="term-meta">
+          <div><span>SUBJECT</span><strong id="dName">—</strong></div>
+          <div><span>THREAT LEVEL</span><strong id="dThreat">—</strong></div>
+          <div><span>STATUS</span><strong id="dStatus">—</strong></div>
+        </div>
+        <div class="threat-meter" aria-hidden="true"><span id="threatFill"></span></div>
+        <p class="term-text" id="dText"></p>
+        <p class="term-caret"><span class="caret">▌</span> <span id="dHint">AWAITING INPUT…</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ OATH ══════════ -->
+  <section class="oath reveal">
+    <blockquote>“I am Doom. And Doom does not beg, does not bargain, and does not lose.”</blockquote>
+    <p>— THE SOVEREIGN, UPON EVERY OCCASION</p>
+    <a href="#top" class="btn btn-primary magnetic oath-btn"><span>Return to the Throne</span></a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p class="foot-brand">DOOM ✦ LATVERIA</p>
+  <p>Fan-made interactive tribute. Doctor Doom and related characters belong to Marvel. Not affiliated with Marvel.</p>
+  <p class="foot-mono">CITADEL SYSTEMS v2.6 · 42.7°N 23.3°E · ALL HAIL DOOM</p>
+</footer>
+
+<script src="js/cursor.js" defer></script>
+<script src="js/audio.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

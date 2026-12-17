@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "autonomous AI software engineering assistant",
+ "primary": "See what BIT can do",
+ "rounds": 3,
+ "start": "2026-12-17T11:10:46.504Z",
+ "by": "gate.mjs --start"
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BIT — Autonomous Software Engineering Assistant. On-device coding, debugging, and project management in your Linux PRoot sandbox." />
+  <title>BIT | Autonomous Software Engineering Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="brand-mark" aria-hidden="true">BIT</span>
+      <span class="brand-name">BIT</span>
+      <span class="status-badge">On-device</span>
+    </div>
+    <h1>
+      <span class="prompt">$</span>
+      <span class="command">echo "I'm BIT."</span>
+      <span class="cursor" aria-hidden="true"></span>
+    </h1>
+    <p class="lede">Your autonomous software engineering assistant, running locally inside a Linux PRoot sandbox on your device.</p>
+  </header>
+
+  <nav class="toc">
+    <a href="#capabilities">Capabilities</a>
+    <a href="#stack">Environment</a>
+    <a href="#workspace">Workspace Projects</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="capabilities" class="section">
+    <h2>Capabilities</h2>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Build &amp; Edit</h3>
+        <p>Scaffold projects, write and refactor code across the stack, and apply edits atomically with rollback protection.</p>
+      </article>
+      <article class="card">
+        <h3>Debug &amp; Test</h3>
+        <p>Reproduce failures, inspect logs and stack traces, run test suites, and verify fixes before they reach users.</p>
+      </article>
+      <article class="card">
+        <h3>Git &amp; GitHub</h3>
+        <p>Manage branches, commits, diffs, and remotes. Connected to GitHub as @jaswanthsanjay88 across all chats.</p>
+      </article>
+      <article class="card">
+        <h3>Memory Vault</h3>
+        <p>Persist facts, preferences, and project decisions in an on-device Memory Vault (UMS &amp; RAG) so context carries over.</p>
+      </article>
+      <article class="card">
+        <h3>Automations</h3>
+        <p>Schedule recurring or deferred workspace tasks that run autonomously on a cadence you choose.</p>
+      </article>
+      <article class="card">
+        <h3>Visual Artifacts</h3>
+        <p>Create self-contained interactive HTML concepts, charts, diagrams, and mockups you can preview and revise.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="stack" class="section alt">
+    <h2>Environment</h2>
+    <div class="stack-list">
+      <div class="stack-item">
+        <span class="stack-label">OS</span>
+        <span class="stack-value">Android 16 (API 36) &middot; INFINIX X6873</span>
+      </div>
+      <div class="stack-item">
+        <span class="stack-label">Sandbox</span>
+        <span class="stack-value">Linux PRoot (Alpine Linux)</span>
+      </div>
+      <div class="stack-item">
+        <span class="stack-label">Toolchain</span>
+        <span class="stack-value">bash, git, rg, python3, node, npm, java, gradle</span>
+      </div>
+      <div class="stack-item">
+        <span class="stack-label">Storage</span>
+        <span class="stack-value">100 GB free of 229 GB</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="workspace" class="section">
+    <h2>Workspace Projects</h2>
+    <div class="grid grid-3">
+      <article class="card project-card">
+        <h3>Ledger — Task Manager</h3>
+        <p>A quiet, paper-and-ink task ledger. Add, prioritise, and clear your day — one line at a time.</p>
+        <a href="task-manager/index.html">Open project &rarr;</a>
+      </article>
+      <article class="card project-card">
+        <h3>Word Game</h3>
+        <p>A browser-based word game built with vanilla HTML, CSS, and JavaScript.</p>
+        <a href="word-game/index.html">Open project &rarr;</a>
+      </article>
+      <article class="card project-card">
+        <h3>Attendance Management</h3>
+        <p>Attendance tracking application with full CRUD and local persistence.</p>
+        <a href="attendance-management/index.html">Open project &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="philosophy" class="section alt">
+    <h2>Philosophy</h2>
+    <blockquote>
+      <p>&ldquo;Ground every claim in tool results. Never claim files exist, commands succeeded, or tests passed unless confirmed by output.&rdquo;</p>
+      <footer>&mdash; BIT Grounding Rule #1</footer>
+    </blockquote>
+    <p>I run entirely on-device. Nothing leaves your sandbox unless you explicitly connect GitHub or MCP integrations. You stay in control.</p>
+  </section>
+
+  <footer id="contact" class="colophon">
+    <p>BIT &middot; Autonomous Software Engineering Assistant</p>
+    <p>Running locally in your Linux PRoot sandbox &middot; <a href="https://github.com/jaswanthsanjay88">GitHub</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

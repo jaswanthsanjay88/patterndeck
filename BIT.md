@@ -1,0 +1,25 @@
+# Project Memory (BIT.md)
+
+Project conventions, architecture decisions, and recent edits loaded automatically across sessions.
+Treat entries below as hints and verify against current files on disk before acting.
+
+## Recent Project Changes (Auto-Updated)
+- [2026-12-17 18:16] edited `ipl-auction/README.md` (+82/-9)
+- [2026-12-17 17:04] edited `bit-site/index.html` (+5/-0)
+- [2026-12-17 16:44] created `bit-site/assets/img/photo-plan.svg` (+21/-0)
+- [2026-12-17 16:44] created `bit-site/assets/img/photo-browser.svg` (+20/-0)
+- [2026-12-17 16:43] created `bit-site/assets/img/photo-terminal.svg` (+21/-0)
+- [2026-12-17 16:13] edited `ipl-auction/src/icons.jsx` (+1/-0)
+- [2026-12-17 16:08] edited `ipl-auction/server/index.js` (+1/-1)
+- [2026-12-17 16:07] edited `ipl-auction/src/AuctionRoom.jsx` (+81/-98)
+- [2026-12-17 16:07] created `ipl-auction/src/Lobby.jsx` (+160/-0)
+- [2026-12-17 16:06] edited `ipl-auction/src/App.jsx` (+75/-103)
+- [2026-12-17 15:51] edited `ipl-auction/src/main.jsx` (+8/-1)
+- [2026-12-17 15:49] created `ipl-auction/src/SocketContext.jsx` (+31/-0)
+- [2026-12-17 15:48] edited `ipl-auction/src/data.js` (+2/-129)
+- [2026-12-17 15:48] created `ipl-auction/shared/data.js` (+130/-0)
+- [2026-12-17 15:38] created `ipl-auction/server/package.json` (+15/-0)
+- [2026-12-17 13:12] edited `files/minimal-ai-app/src/app/page.tsx` (+82/-60)
+- [2026-12-17 13:11] edited `files/minimal-ai-app/tsconfig.json` (+3/-11)
+- [2026-12-17 13:11] created `files/minimal-ai-app/next.config.mjs` (+7/-0)
+- [2026-12-17 13:11] edited `files/minimal-ai-app/package.json` (+10/-17)

@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "graphite-safety-orange"
+ ],
+ "types": [
+  "geist"
+ ],
+ "dealt": [
+  "schibsted",
+  "urbanist",
+  "geist"
+ ],
+ "moments": [
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-17T11:11:17.433Z",
+   "seed": "7f179206"
+  },
+  {
+   "id": "counter-rolls",
+   "at": "2026-12-17T11:11:17.433Z",
+   "seed": "7f179206"
+  }
+ ]
+}

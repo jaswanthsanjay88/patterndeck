@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="100%" height="100%" fill="#0f1115"/>
+  <rect x="0" y="0" width="100%" height="36" fill="#1c1f26"/>
+  <circle cx="14" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="30" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="46" cy="18" r="6" fill="#27c93f"/>
+  <text x="16" y="24" fill="#888" font-family="monospace" font-size="12">localhost:5173 · BIT preview</text>
+  <rect x="24" y="70" width="852" height="460" rx="12" fill="#18191b"/>
+  <text x="48" y="110" fill="#ff4a1f" font-family="monospace" font-size="18">BIT</text>
+  <text x="48" y="140" fill="#eff0f1" font-family="sans-serif" font-size="20">Your website, built by BIT.</text>
+  <text x="48" y="170" fill="#9c9ea3" font-family="sans-serif" font-size="14">Features · Use cases · How it works · Proof</text>
+  <rect x="48" y="200" width="200" height="40" rx="6" fill="#222427"/>
+  <text x="68" y="228" fill="#ffffff" font-family="sans-serif" font-size="14">Try BIT</text>
+  <rect x="48" y="260" width="400" height="240" rx="8" fill="#222427"/>
+  <text x="80" y="290" fill="#8ee08e" font-family="monospace" font-size="14">> npm run dev</text>
+  <text x="80" y="320" fill="#d4d4d4" font-family="monospace" font-size="14">  Vite v5.4.10 ready in 320ms</text>
+  <text x="80" y="350" fill="#d4d4d4" font-family="monospace" font-size="14">  Local:   http://localhost:5173/</text>
+  <text x="80" y="380" fill="#d4d4d4" font-family="monospace" font-size="14">  Network: use --host to expose</text>
+</svg>
