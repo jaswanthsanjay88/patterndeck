@@ -4,9 +4,10 @@ Project conventions, architecture decisions, and recent edits loaded automatical
 Treat entries below as hints and verify against current files on disk before acting.
 
 ## Recent Project Changes (Auto-Updated)
-- [2026-12-18 11:53] edited `ipl-auction/src/SessionContext.jsx` (+2/-2)
+- [2026-12-18 12:38] edited `ipl-auction/src/firebase/config.js` (+19/-0)
+- [2026-12-18 12:25] edited `ipl-auction/src/SessionContext.jsx` (+10/-0)
+- [2026-12-18 12:24] edited `ipl-auction/src/firebase/services.js` (+4/-10)
 - [2026-12-18 11:32] edited `ipl-auction/src/App.jsx` (+11/-9)
-- [2026-12-18 11:30] edited `ipl-auction/src/firebase/services.js` (+11/-11)
 - [2026-12-18 11:03] created `ipl-auction/src/test/validation.test.js` (+116/-0)
 - [2026-12-18 11:02] created `ipl-auction/src/test/setup.js` (+2/-0)
 - [2026-12-18 11:01] edited `ipl-auction/vite.config.js` (+8/-4)
@@ -14,7 +15,6 @@ Treat entries below as hints and verify against current files on disk before act
 - [2026-12-18 10:49] edited `ipl-auction/src/validation/schemas.js` (+1/-2)
 - [2026-12-18 10:25] created `ipl-auction/firebase/firestore.rules` (+53/-0)
 - [2026-12-18 10:24] created `ipl-auction/firebase/rules.json` (+69/-0)
-- [2026-12-18 10:23] edited `ipl-auction/src/firebase/config.js` (+3/-1)
 - [2026-12-18 10:05] edited `ipl-auction/src/Lobby.jsx` (+1/-1)
 - [2026-12-18 09:57] edited `ipl-auction/src/logos.jsx` (+102/-75)
 - [2026-12-18 09:39] deleted `ipl-auction/tailwind.config.js` (-1)
