@@ -8,119 +8,233 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="masthead">
-    <div class="masthead-top">
-      <span class="brand-mark" aria-hidden="true">BIT</span>
+  <header class="masthead" id="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">></span>
       <span class="brand-name">BIT</span>
-      <span class="status-badge">On-device</span>
     </div>
-    <h1>
+    <h1 class="hero-title typewriter" id="hero-title" aria-label="BIT tagline: echo I'm BIT.">
       <span class="prompt">$</span>
-      <span class="command">echo "I'm BIT."</span>
+      <span class="command" id="typewriter"></span>
       <span class="cursor" aria-hidden="true"></span>
     </h1>
-    <p class="lede">Your autonomous software engineering assistant, running locally inside a Linux PRoot sandbox on your device.</p>
+    <p class="lede">Autonomous software engineering assistant running locally inside a Linux PRoot sandbox on your device.</p>
+    <a href="#start" class="btn btn--primary">Start building</a>
   </header>
 
   <nav class="toc">
     <a href="#capabilities">Capabilities</a>
     <a href="#stack">Environment</a>
-    <a href="#workspace">Workspace Projects</a>
+    <a href="#workspace">Workspace projects</a>
     <a href="#philosophy">Philosophy</a>
-    <a href="#contact">Contact</a>
+    <a href="#start">Start building</a>
   </nav>
 
   <section id="capabilities" class="section">
-    <h2>Capabilities</h2>
-    <div class="grid grid-3">
-      <article class="card">
-        <h3>Build &amp; Edit</h3>
-        <p>Scaffold projects, write and refactor code across the stack, and apply edits atomically with rollback protection.</p>
-      </article>
-      <article class="card">
-        <h3>Debug &amp; Test</h3>
-        <p>Reproduce failures, inspect logs and stack traces, run test suites, and verify fixes before they reach users.</p>
-      </article>
-      <article class="card">
-        <h3>Git &amp; GitHub</h3>
-        <p>Manage branches, commits, diffs, and remotes. Connected to GitHub as @jaswanthsanjay88 across all chats.</p>
-      </article>
-      <article class="card">
-        <h3>Memory Vault</h3>
-        <p>Persist facts, preferences, and project decisions in an on-device Memory Vault (UMS &amp; RAG) so context carries over.</p>
-      </article>
-      <article class="card">
-        <h3>Automations</h3>
-        <p>Schedule recurring or deferred workspace tasks that run autonomously on a cadence you choose.</p>
-      </article>
-      <article class="card">
-        <h3>Visual Artifacts</h3>
-        <p>Create self-contained interactive HTML concepts, charts, diagrams, and mockups you can preview and revise.</p>
-      </article>
+    <div class="section-head">
+      <h2>What BIT does</h2>
+      <p class="muted">Every step of writing software, handled autonomously on your device.</p>
     </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num">01</span>
+        <div class="step-body">
+          <h3>Plans before it types</h3>
+          <p>BIT breaks a request into a todo list, inspects what already exists in your workspace, and only then starts editing.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">02</span>
+        <div class="step-body">
+          <h3>Edits across files</h3>
+          <p>It reads, writes, refactors and renames across your whole project, keeping imports and types consistent.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">03</span>
+        <div class="step-body">
+          <h3>Runs and tests locally</h3>
+          <p>It starts dev servers, runs builds, executes tests and reads logs, all inside the PRoot sandbox, never on a remote server.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">04</span>
+        <div class="step-body">
+          <h3>Fixes bugs</h3>
+          <p>Paste an error or point BIT at a failing test. It finds the cause, applies the fix and re-runs the suite.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">05</span>
+        <div class="step-body">
+          <h3>Refactors safely</h3>
+          <p>Rename symbols, extract components and tidy legacy code across every file that references them.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num">06</span>
+        <div class="step-body">
+          <h3>Ships a site</h3>
+          <p>From an idea to a live preview: BIT writes the HTML, CSS and JS and opens it in the browser.</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
-  <section id="stack" class="section alt">
-    <h2>Environment</h2>
-    <div class="stack-list">
-      <div class="stack-item">
-        <span class="stack-label">OS</span>
-        <span class="stack-value">Android 16 (API 36) &middot; INFINIX X6873</span>
+  <section id="stack" class="section section--alt">
+    <div class="section-head">
+      <h2>Environment</h2>
+      <p class="muted">A full Linux PRoot sandbox, on-device and offline.</p>
+    </div>
+    <div class="specs">
+      <div class="spec">
+        <h3>Linux PRoot</h3>
+        <p>Alpine Linux rootfs with bash, git, node, python, java, gradle and more.</p>
       </div>
-      <div class="stack-item">
-        <span class="stack-label">Sandbox</span>
-        <span class="stack-value">Linux PRoot (Alpine Linux)</span>
+      <div class="spec">
+        <h3>Package manager</h3>
+        <p>apt-get / apk install any tool you need, right inside the sandbox.</p>
       </div>
-      <div class="stack-item">
-        <span class="stack-label">Toolchain</span>
-        <span class="stack-value">bash, git, rg, python3, node, npm, java, gradle</span>
+      <div class="spec">
+        <h3>Offline-first</h3>
+        <p>No cloud round-trips. Your code stays on your device, works without a network.</p>
       </div>
-      <div class="stack-item">
-        <span class="stack-label">Storage</span>
-        <span class="stack-value">100 GB free of 229 GB</span>
+      <div class="spec">
+        <h3>No sign-up</h3>
+        <p>No account, no API key, no credit card. Just open it and build.</p>
+      </div>
+      <div class="spec">
+        <h3>87 GB free</h3>
+        <p>Plenty of storage for your projects, dependencies and builds.</p>
+      </div>
+      <div class="spec">
+        <h3>Android SDK</h3>
+        <p>Runs on-device with the Android SDK (API 35/36) and NDK toolchain available.</p>
       </div>
     </div>
   </section>
 
   <section id="workspace" class="section">
-    <h2>Workspace Projects</h2>
-    <div class="grid grid-3">
-      <article class="card project-card">
-        <h3>Ledger — Task Manager</h3>
-        <p>A quiet, paper-and-ink task ledger. Add, prioritise, and clear your day — one line at a time.</p>
-        <a href="task-manager/index.html">Open project &rarr;</a>
+    <div class="section-head">
+      <h2>Workspace projects</h2>
+      <p class="muted">Real projects BIT has built and maintained.</p>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <div class="project-meta">
+          <span class="project-tag">React + Vite</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+        </div>
+        <h3>IPL Auction</h3>
+        <p>Live cricket auction app with Firebase Firestore, real-time bidding, validation tests and session context.</p>
+        <a href="#" class="btn btn--outline">View project</a>
       </article>
-      <article class="card project-card">
-        <h3>Word Game</h3>
-        <p>A browser-based word game built with vanilla HTML, CSS, and JavaScript.</p>
-        <a href="word-game/index.html">Open project &rarr;</a>
+      <article class="project">
+        <div class="project-meta">
+          <span class="project-tag">HTML + JS</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+        </div>
+        <h3>Sudoku</h3>
+        <p>A playable Sudoku game built entirely in the browser with generated puzzles and validation.</p>
+        <a href="#" class="btn btn--outline">View project</a>
       </article>
-      <article class="card project-card">
-        <h3>Attendance Management</h3>
-        <p>Attendance tracking application with full CRUD and local persistence.</p>
-        <a href="attendance-management/index.html">Open project &rarr;</a>
+      <article class="project">
+        <div class="project-meta">
+          <span class="project-tag">HTML + JS</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+        </div>
+        <h3>Calculator</h3>
+        <p>A clean, responsive calculator with keyboard support and a modern UI.</p>
+        <a href="#" class="btn btn--outline">View project</a>
+      </article>
+      <article class="project">
+        <div class="project-meta">
+          <span class="project-tag">HTML + JS</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+        </div>
+        <h3>Weather Dashboard</h3>
+        <p>Live weather data dashboard with forecasts and a responsive layout.</p>
+        <a href="#" class="btn btn--outline">View project</a>
+      </article>
+      <article class="project">
+        <div class="project-meta">
+          <span class="project-tag">HTML + JS</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+        </div>
+        <h3>Task Manager</h3>
+        <p>Task and to-do management with persistent storage and clean organization.</p>
+        <a href="#" class="btn btn--outline">View project</a>
+      </article>
+      <article class="project">
+        <div class="project-meta">
+          <span class="project-tag">HTML + JS</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+          <span class="project-divider">·</span>
+        </div>
+        <h3>Todo App</h3>
+        <p>Minimal todo application with add, complete and delete actions.</p>
+        <a href="#" class="btn btn--outline">View project</a>
       </article>
     </div>
   </section>
 
-  <section id="philosophy" class="section alt">
-    <h2>Philosophy</h2>
-    <blockquote>
-      <p>&ldquo;Ground every claim in tool results. Never claim files exist, commands succeeded, or tests passed unless confirmed by output.&rdquo;</p>
-      <footer>&mdash; BIT Grounding Rule #1</footer>
-    </blockquote>
-    <p>I run entirely on-device. Nothing leaves your sandbox unless you explicitly connect GitHub or MCP integrations. You stay in control.</p>
+  <section id="philosophy" class="section section--alt">
+    <div class="manifesto">
+      <blockquote>
+        <p>"Plan, act, verify, repeat."</p>
+        <footer>— BIT's core loop</footer>
+      </blockquote>
+      <div class="manifesto-points">
+        <div class="manifesto-point">
+          <strong>On-device first.</strong> Your code never leaves your device. No remote servers, no cloud processing.
+        </div>
+        <div class="manifesto-point">
+          <strong>Autonomous.</strong> BIT inspects your workspace, writes a todo list, and executes it — you review the results.
+        </div>
+        <div class="manifesto-point">
+          <strong>Verified.</strong> Every change is tested. BIT runs builds, executes tests and reads logs until it works.
+        </div>
+        <div class="manifesto-point">
+          <strong>No lock-in.</strong> No accounts, no API keys, no subscriptions. Just you and your code.
+        </div>
+      </div>
+    </div>
   </section>
 
-  <footer id="contact" class="colophon">
-    <p>BIT &middot; Autonomous Software Engineering Assistant</p>
-    <p>Running locally in your Linux PRoot sandbox &middot; <a href="https://github.com/jaswanthsanjay88">GitHub</a></p>
+  <section id="start" class="section section--cta">
+    <div class="section-head section-head--center">
+      <h2>Start building with BIT.</h2>
+      <p class="muted">Open your workspace and describe what you want to build.</p>
+    </div>
+    <a href="#top" class="btn btn--primary btn--wide">Start building</a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand footer-brand">
+        <span class="brand-mark" aria-hidden="true">></span>
+        <span class="brand-name">BIT</span>
+      </div>
+      <p class="footer-note">Autonomous software engineering assistant. On-device, offline, in your Linux PRoot sandbox.</p>
+      <span class="footer-copy">&copy; 2026 BIT</span>
+    </div>
   </footer>
 
   <script src="script.js"></script>
